@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judges Break(down) - The Competitive Dance Guide From a Real Judge</title>
+  <meta name="description" content="Nearly 10 years judging ~50,000 routines. 20 years teaching. Now the secrets are yours. The ultimate competitive dance guide written from a real judge's perspective.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    :root {
+      --navy: #0c1033;
+      --navy-mid: #131848;
+      --navy-light: #1c2260;
+      --accent: linear-gradient(180deg, #e8356d, #ff6b4a);
+      --accent-h: linear-gradient(90deg, #e8356d, #ff6b4a);
+      --accent-bar: linear-gradient(90deg, #e8356d, #ff6b4a, #ffad42);
+      --pink: #e8356d;
+      --coral: #ff6b4a;
+      --warm: #ffad42;
+      --white: #ffffff;
+      --off-white: #f8f7f4;
+      --light-gray: #f0eeea;
+      --text-dark: #1a1a2e;
+      --text-body: #4a4a5a;
+      --text-light: #7a7a8a;
+      --border: rgba(0,0,0,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      color: var(--text-body);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gradient-text {
+      background: var(--accent-h);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.8rem 2rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    nav:not(.scrolled) .nav-logo { color: var(--white); }
+
+    .nav-logo span {
+      background: var(--accent-h);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.7); }
+    nav:not(.scrolled) .nav-links a:hover { color: var(--white); }
+
+    .nav-links a:hover { color: var(--text-dark); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      -webkit-text-fill-color: var(--white) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 8px;
+      font-weight: 800 !important;
+      transition: all 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232,53,109,0.25);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--navy);
+      margin: 6px 0;
+      transition: all 0.3s;
+    }
+
+    nav:not(.scrolled) .mobile-toggle span { background: var(--white); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -10%;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(232,53,109,0.1) 0%, rgba(255,107,74,0.04) 40%, transparent 60%);
+      border-radius: 50%;
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; left: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,173,66,0.06) 0%, transparent 50%);
+      border-radius: 50%;
+    }
+
+    @keyframes pulseGlow {
+      from { opacity: 0.7; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.06); }
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text { animation: fadeInUp 1s ease; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,53,109,0.12);
+      border: 1px solid rgba(232,53,109,0.25);
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      color: var(--coral);
+    }
+
+    .hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 1.1rem 2.2rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(232,53,109,0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      padding: 1.1rem 2.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    /* Hero card */
+    .hero-visual {
+      position: relative;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+
+    .guide-preview {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .guide-preview::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent-bar);
+    }
+
+    .guide-preview-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--coral);
+    }
+
+    .guide-preview h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .guide-preview-desc {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .guide-toc-preview {
+      list-style: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .guide-toc-preview li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .guide-toc-preview .ch-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      width: 24px;
+      text-align: right;
+      flex-shrink: 0;
+      color: var(--coral);
+    }
+
+    .guide-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .guide-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .guide-price-tag {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .guide-price-tag .price {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 2.8rem;
+      background: var(--accent-h);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .guide-price-tag .note {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+
+    /* ─── SECTIONS (light bg) ─── */
+    section { padding: 6rem 2rem; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--pink);
+    }
+
+    .section-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 800px;
+      line-height: 1.7;
+    }
+
+    /* ─── WHAT'S INSIDE ─── */
+    .whats-inside {
+      background: var(--white);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--off-white);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.4s;
+      border: 1px solid var(--border);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+      border-color: rgba(232,53,109,0.12);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.4rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-dark);
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    /* ─── VIDEO CRITIQUES ─── */
+    .critiques {
+      background: var(--off-white);
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .price-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--border);
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      border-color: var(--pink);
+      box-shadow: 0 8px 30px rgba(232,53,109,0.1);
+    }
+
+    .price-card.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: var(--accent-bar);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.45rem;
+    }
+
+    .price-card.featured { padding-top: 3.5rem; }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .price-card-type {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--pink);
+    }
+
+    .price-card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-dark);
+    }
+
+    .price-card .amount {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 3rem;
+      color: var(--text-dark);
+    }
+
+    .price-card .per {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .price-card ul li {
+      padding: 0.55rem 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .price-card ul li::before {
+      content: '\2192';
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--pink);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      box-shadow: 0 6px 20px rgba(232,53,109,0.2);
+      transform: translateY(-2px);
+    }
+
+    .discount-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .discount-note strong {
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--white); }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(232,53,109,0.1);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 5rem;
+      position: absolute;
+      top: 0.3rem; left: 1.5rem;
+      line-height: 1;
+      background: var(--accent-h);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0.15;
+    }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 1.2rem;
+      padding-top: 1rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .testimonial-role {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── FAQ ─── */
+    .faq { background: var(--off-white); }
+
+    .faq-list {
+      max-width: 700px;
+      margin: 3rem auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.3rem 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.3s;
+    }
+
+    .faq-q:hover { color: var(--pink); }
+
+    .faq-q::after {
+      content: '+';
+      font-size: 1.4rem;
+      transition: transform 0.3s;
+      color: var(--pink);
+    }
+
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    .faq-a p {
+      padding-bottom: 1.3rem;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
+    /* ─── ABOUT (near bottom) ─── */
+    .about {
+      background: var(--white);
+      position: relative;
+    }
+
+    .about-layout {
+      max-width: 750px;
+    }
+
+    .about-text {
+      color: var(--text-body);
+      font-size: 1.1rem;
+      line-height: 1.9;
+      margin-top: 1.5rem;
+    }
+
+    .about-text strong {
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: var(--navy);
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-bar);
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(232,53,109,0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner p {
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner .btn-primary { position: relative; z-index: 1; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-socials a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+
+    .footer-socials a:hover { color: var(--coral); }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ─── CHECKOUT MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 90%;
+      position: relative;
+      animation: modalIn 0.3s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: color 0.3s;
+    }
+
+    .modal-close:hover { color: var(--text-dark); }
+
+    .modal h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-product {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-price {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      background: var(--accent-h);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #card-element {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: var(--off-white);
+      transition: border-color 0.3s;
+    }
+
+    #card-element:focus-within { border-color: var(--pink); }
+
+    .checkout-form input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 0.75rem;
+      background: var(--off-white);
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .checkout-form input::placeholder { color: var(--text-light); }
+    .checkout-form input:focus { border-color: var(--pink); }
+
+    #card-errors {
+      color: var(--pink);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-pay {
+      width: 100%;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 1.1rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-pay:hover {
+      box-shadow: 0 8px 25px rgba(232,53,109,0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-pay:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .secure-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 0.75rem;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── EXCERPT QUOTE ─── */
+    .excerpt-banner {
+      background: var(--navy);
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: visible;
+    }
+
+    .excerpt-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .excerpt-text {
+      text-align: left;
+    }
+
+    .excerpt-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 1.2rem;
+    }
+
+    .excerpt-quote {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    .excerpt-cover {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .excerpt-cover img {
+      width: 420px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      position: relative;
+      top: 0;
+      margin: -3rem 0;
+    }
+
+    .excerpt-cover-placeholder {
+      width: 420px;
+      height: 440px;
+      border: 2px dashed rgba(255,255,255,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: -3rem 0;
+    }
+
+    .excerpt-banner::before {
+      content: '\201C';
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12rem;
+      position: absolute;
+      top: -1.5rem;
+      left: 8%;
+      background: var(--accent-h);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0.06;
+      line-height: 1;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 7rem;
+      }
+      .hero-cta-group { justify-content: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+
+      .features-grid,
+      .pricing-cards,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--white);
+        padding: 1rem 2rem 2rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      }
+      nav:not(.scrolled) .nav-links.open { background: var(--navy); }
+      .mobile-toggle { display: block; }
+
+      .excerpt-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .excerpt-text { text-align: center; }
+      .excerpt-banner::before { left: 50%; transform: translateX(-50%); }
+      .excerpt-cover-placeholder,
+      .excerpt-cover img { margin: 1rem auto; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.5rem; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Judges Break<span>(down)</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inside">The Guide</a></li>
+      <li><a href="#critiques">Video Critiques</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#buy" class="nav-cta">Get the Guide</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content" style="grid-template-columns:1fr; max-width:800px; text-align:center;">
+    <div class="hero-text" style="text-align:center;">
+      <h1>
+        The view from the <span class="gradient-text">judge's table</span>
+      </h1>
+      <p class="hero-sub" style="max-width:600px; margin-left:auto; margin-right:auto;">
+        Honest, heartfelt, and built to help your dancer grow. Resources and personalized video critiques - everything I wish I could share with every dancer, parent, and teacher in the&nbsp;audience.
+      </p>
+      <div class="hero-cta-group" style="justify-content:center;">
+        <a href="#buy" class="btn-primary">Get the Guide - $24 &rarr;</a>
+        <a href="#critiques" class="btn-secondary">Book a Video Critique</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="whats-inside" id="inside">
+  <div class="section-inner">
+    <div class="section-label">What's Inside</div>
+    <h2 class="section-title reveal" style="max-width:none;">The Judges Break(down) Guide<br><span class="gradient-text">a peek inside the 22&nbsp;chapters</span></h2>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🪤</div>
+        <h3>The Trick Trap</h3>
+        <p>When a trick isn't presented like a trick, it stops being a stunt and becomes technique. This chapter helps you understand when skills are elevating the piece - and when they're getting in&nbsp;the&nbsp;way.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">👗</div>
+        <h3>The $4 Dress</h3>
+        <p>One of my dancers wore a $4 clearance dress from Target to nationals. It won the costume award. Because the only rule is: does the costume serve the&nbsp;piece?</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">😤</div>
+        <h3>"My Kid Was Robbed"</h3>
+        <p>You see your child. We see a dancer. Both perspectives are valid - but only one is scoring. This chapter helps bridge that gap with empathy for both&nbsp;sides.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🚪</div>
+        <h3>The Prop Problem</h3>
+        <p>Props can absolutely elevate a piece - but doors and chairs are the biggest culprits for pulling focus. Learn how to make props work for your routine, not against&nbsp;it.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔁</div>
+        <h3>Less Is More</h3>
+        <p>More routines can be a gift - if each one shows a different side of your dancer. This chapter explores how versatility across a weekend makes judges lean forward and remember your&nbsp;name.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🤐</div>
+        <h3>The Silent Judge<br>& The Harsh Judge</h3>
+        <p>A thin critique doesn't mean they didn't care. A tough one might hold your most valuable note of the season. Learn how to decode both and turn any feedback into&nbsp;growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXCERPT QUOTE -->
+<section class="excerpt-banner">
+  <div class="excerpt-inner reveal">
+    <div class="excerpt-text">
+      <p class="excerpt-eyebrow">From the Final Page</p>
+      <p class="excerpt-quote">"We want you to be amazing the second you step on stage. You just need to prove us&nbsp;right."</p>
+    </div>
+    <div class="excerpt-cover">
+      <!-- Replace this placeholder with your cover PNG: <img src="cover.png" alt="Judges Break(down) Guide Cover"> -->
+      <div class="excerpt-cover-placeholder">Guide cover image</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO CRITIQUES -->
+<section class="critiques" id="critiques">
+  <div class="section-inner">
+    <div class="section-label">Want My Eyes on Yours?</div>
+    <h2 class="section-title reveal"><span class="gradient-text">Personalized</span> Video Critiques</h2>
+    <p class="section-subtitle reveal" style="max-width:none;">Send me your routine and I'll send back a detailed audio critique from a real judge's perspective - the same eye that's in this guide, applied directly to your&nbsp;dancer.</p>
+
+    <div class="pricing-cards">
+      <div class="price-card reveal">
+        <div class="price-card-type">Solo / Duo / Trio</div>
+        <h3>Standard Critique</h3>
+        <span class="amount">$75</span>
+        <span class="per">per routine</span>
+        <ul>
+          <li>Full audio critique of your routine</li>
+          <li>Post-commentary on overall impact</li>
+          <li>5 specific takeaways for your next rehearsal</li>
+        </ul>
+        <button class="btn-outline btn-buy" onclick="openCheckout('standard', 75)">Book a Critique &rarr;</button>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="price-card-type">Solo / Duo / Trio</div>
+        <h3>Extended Deep-Dive</h3>
+        <span class="amount">$120</span>
+        <span class="per">per routine</span>
+        <ul>
+          <li>Deep-dive commentary throughout the entire routine</li>
+          <li>Post-commentary on overall impact</li>
+          <li>5 specific takeaways for your next rehearsal</li>
+        </ul>
+        <button class="btn-outline btn-buy" onclick="openCheckout('deep-dive', 120)">Book a Deep-Dive &rarr;</button>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-card-type">Group Routines</div>
+        <h3>Choreographer Critique</h3>
+        <span class="amount">$150</span>
+        <span class="per">per routine</span>
+        <ul>
+          <li>Must be submitted by the choreographer</li>
+          <li>Deep-dive format, geared for teachers</li>
+          <li>Full commentary + post-breakdown + takeaways</li>
+        </ul>
+        <button class="btn-outline btn-buy" onclick="openCheckout('group', 150)">Book for Your Group &rarr;</button>
+      </div>
+    </div>
+
+    <p class="discount-note reveal"><strong>10% off</strong> each additional critique ordered</p>
+    <p class="reveal" style="text-align:center; font-size:0.85rem; color:var(--text-light); margin-top:0.75rem;">48-hour turnaround from when I receive your video. Submit competition or rehearsal footage where the dancer's face is clearly&nbsp;visible.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-label">What They're Saying</div>
+    <h2 class="section-title reveal" style="max-width:none;"><span class="gradient-text">Testimonials</span></h2>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">This guide changed how we approach competition prep completely. My daughter finally understands what judges are actually looking for instead of just&nbsp;guessing.</p>
+        <div class="testimonial-author">Dance Mom</div>
+        <div class="testimonial-role">Competitive Parent</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">The genre breakdowns alone are worth it. Knowing the difference between what judges expect in musical theatre vs. contemporary changed our choreography&nbsp;approach.</p>
+        <div class="testimonial-author">Studio Teacher</div>
+        <div class="testimonial-role">Competition Team Coach</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">I scored my own routine with the rubric and found exactly where I was leaving points on the table. Next competition, my scores went up across the&nbsp;board.</p>
+        <div class="testimonial-author">Competitive Dancer</div>
+        <div class="testimonial-role">Senior Soloist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-label" style="text-align:center;">Questions</div>
+    <h2 class="section-title reveal" style="text-align:center;"><span class="gradient-text">Frequently</span> Asked</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Who is this guide for?</button>
+        <div class="faq-a"><p>Competitive dance parents, students, and teachers who want to understand what's actually happening at the judge's table. If you've ever looked at a score and thought "why?" - this was written for&nbsp;you.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What format is the guide?</button>
+        <div class="faq-a"><p>It's a 37-page interactive e-book (PDF) with 22 chapters covering everything from your opening breath to your final pose. Every chapter ends with specific action items you can bring straight to rehearsal, plus a self-scoring rubric and a comp day&nbsp;checklist.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How does the video critique work?</button>
+        <div class="faq-a"><p>Send a video of your routine (competition or rehearsal footage - dancer's face must be clearly visible) and I'll send back a detailed audio critique within 48 hours. You'll get specific feedback on what's working, what could earn more, and a checklist of takeaways for your next&nbsp;rehearsal.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How is this different from what my teacher tells me?</button>
+        <div class="faq-a"><p>Your teacher sees you as a student they're developing. A judge sees a routine cold - no backstory, no journey context. This guide bridges that gap so you can see your own work through both lenses. It's not a replacement for coaching; it's a layer of insight your coach doesn't have time to explain at every&nbsp;rehearsal.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I order multiple video critiques?</button>
+        <div class="faq-a"><p>Absolutely - and you'll get 10% off each additional critique. Solo, duo, and trio critiques start at $75. Group routines must be submitted by the choreographer at $150 for a deep-dive session.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">My dancer's scores dropped - should I be worried?</button>
+        <div class="faq-a"><p>Not necessarily. Scores are shaped by the curve of each session, the judges on the panel, and whether you recently moved up a level. One competition is one data point, not a verdict. The guide covers how to read scores in context - including why a "low" score at a stacked competition might actually be a great&nbsp;result.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="section-label">The Judge Behind the Guide</div>
+      <h2 class="section-title reveal">I've been on <span class="gradient-text">both sides</span> of the table</h2>
+
+      <p class="about-text reveal">
+        I started as a teacher and studio director - choreographing, mentoring, and building national-level competitors. Then I crossed over to the judge's table. After nearly a decade and close to 50,000 routines, I know exactly what makes one performance land and another get lost in the shuffle. This guide is everything I wish I could say to every dancer and every parent sitting in that audience. The video critiques are how I say it directly to&nbsp;yours.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="buy">
+  <h2 class="reveal">Your dancer deserves to know <span class="gradient-text">what judges see</span></h2>
+  <p class="reveal">The guide is $24. Video critiques start at $75. Both give your dancer something they can take straight to the next&nbsp;rehearsal.</p>
+  <div class="reveal" style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+    <button class="btn-primary" onclick="openCheckout('guide', 24)" style="font-size:1.1rem; padding:1.2rem 2.8rem;">
+      Get the Guide - $24 &rarr;
+    </button>
+    <a href="#critiques" class="btn-secondary" style="font-size:1.1rem; padding:1.2rem 2.8rem; border-color:rgba(255,255,255,0.3);">
+      Book a Critique &rarr;
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Judges Break<span class="gradient-text">(down)</span></div>
+  <div class="footer-socials">
+    <a href="https://instagram.com/judgesbreakdown" target="_blank">Instagram</a>
+    <a href="https://tiktok.com/@judgesbreakdown" target="_blank">TikTok</a>
+    <a href="mailto:judgesbreakdown@gmail.com">Email</a>
+  </div>
+  <p class="footer-copy">&copy; 2026 Judges Break(down). All rights reserved.</p>
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCheckout()">&times;</button>
+    <h3>Checkout</h3>
+    <p class="modal-product" id="modalProduct"></p>
+    <p class="modal-price" id="modalPrice"></p>
+
+    <form class="checkout-form" id="checkoutForm" onsubmit="handlePayment(event)">
+      <input type="email" id="customerEmail" placeholder="Email address" required>
+      <input type="text" id="customerName" placeholder="Full name" required>
+      <div id="card-element"></div>
+      <div id="card-errors" role="alert"></div>
+      <button type="submit" class="btn-pay" id="payBtn">Pay Now</button>
+    </form>
+    <p class="secure-note">Secured by Stripe. Your card info never touches our servers.</p>
+  </div>
+</div>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // MOBILE NAV
+  document.getElementById('mobileToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // SCROLL REVEAL
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  revealElements.forEach(el => observer.observe(el));
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      document.querySelectorAll('.faq-item').forEach(i => {
+        if (i !== item) i.classList.remove('open');
+      });
+      item.classList.toggle('open');
+    });
+  });
+
+  // STRIPE
+  const STRIPE_KEY = 'pk_test_YOUR_PUBLISHABLE_KEY';
+  let stripe, cardElement;
+
+  if (STRIPE_KEY !== 'pk_test_YOUR_PUBLISHABLE_KEY') {
+    stripe = Stripe(STRIPE_KEY);
+    const elements = stripe.elements();
+    cardElement = elements.create('card', {
+      style: {
+        base: {
+          fontFamily: "'Space Grotesk', sans-serif",
+          fontSize: '16px',
+          color: '#1a1a2e',
+          '::placeholder': { color: '#7a7a8a' }
+        }
+      }
+    });
+  }
+
+  const products = {
+    guide: { name: 'Judges Break(down) - The Guide', price: 24 },
+    standard: { name: 'Standard Video Critique', price: 75 },
+    'deep-dive': { name: 'Extended Deep-Dive Critique', price: 120 },
+    group: { name: 'Choreographer Group Critique', price: 150 }
+  };
+
+  let currentProduct = null;
+
+  function openCheckout(productKey, price) {
+    currentProduct = products[productKey];
+    document.getElementById('modalProduct').textContent = currentProduct.name;
+    document.getElementById('modalPrice').textContent = '$' + price;
+    document.getElementById('checkoutModal').classList.add('active');
+
+    if (cardElement) {
+      setTimeout(() => cardElement.mount('#card-element'), 100);
+    } else {
+      document.getElementById('card-element').innerHTML =
+        '<p style="color:#7a7a8a;font-size:0.85rem;padding:0.5rem 0;">Stripe not configured yet. Add your publishable key to enable payments.</p>';
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('active');
+    document.body.style.overflow = '';
+    if (cardElement) cardElement.unmount();
+  }
+
+  document.getElementById('checkoutModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeCheckout();
+  });
+
+  async function handlePayment(e) {
+    e.preventDefault();
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true;
+    btn.textContent = 'Processing...';
+
+    if (!stripe) {
+      alert('Stripe is not configured yet. Add your publishable key to index.html to enable payments.');
+      btn.disabled = false;
+      btn.textContent = 'Pay Now';
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/create-payment-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: currentProduct.price * 100,
+          email: document.getElementById('customerEmail').value,
+          product: currentProduct.name
+        })
+      });
+
+      const { clientSecret } = await response.json();
+
+      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: {
+          card: cardElement,
+          billing_details: {
+            name: document.getElementById('customerName').value,
+            email: document.getElementById('customerEmail').value
+          }
+        }
+      });
+
+      if (error) {
+        document.getElementById('card-errors').textContent = error.message;
+        btn.disabled = false;
+        btn.textContent = 'Pay Now';
+      } else if (paymentIntent.status === 'succeeded') {
+        btn.textContent = 'Payment Successful!';
+        btn.style.background = '#27ae60';
+        setTimeout(() => {
+          closeCheckout();
+          alert('Thank you for your purchase! Check your email for your download link.');
+        }, 1500);
+      }
+    } catch (err) {
+      document.getElementById('card-errors').textContent = 'Something went wrong. Please try again.';
+      btn.disabled = false;
+      btn.textContent = 'Pay Now';
+    }
+  }
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
