@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Score Yourself - Judges Break(down)</title>
+  <title>Score Yourself - Judges Break[down]</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -478,7 +478,7 @@
 <body>
 
 <div class="header">
-  <a href="index.html" class="header-logo" style="text-decoration:none;">Judges Break<span>(down)</span></a>
+  <a href="index.html" class="header-logo" style="text-decoration:none;">Judges Break<span>[down]</span></a>
   <h1>Score <span class="gradient-text">Yourself</span></h1>
   <p>Rate your routine honestly across 7 categories. This isn't about being perfect - it's about knowing where you're earning your points and where there's room to&nbsp;grow.</p>
 </div>
@@ -520,59 +520,59 @@
 </div>
 
 <div class="footer">
-  <a href="index.html">&larr; Back to Judges Break(down)</a> &middot; The view from the judge's table
+  <a href="index.html">&larr; Back to Judges Break[down]</a> &middot; The view from the judge's table
 </div>
 
 <script>
 const categories = [
   {
     name: "First Breath & Opening",
-    strong: "Embodies the tone of the music from the first note. Believable, not forced.",
-    developing: "Gets to the mark but character starts when choreography starts.",
-    needsWork: "No connection to the music's opening energy. Goes too hard or too flat."
+    strong: "The dancer embodies the energy and tone of the music before the first step. The opening breath is believable. The energy matches the song, not the nerves.",
+    developing: "Walk-on is solid but the character doesn't arrive until the choreography starts. Energy doesn't match the music's opening tone.",
+    needsWork: "No connection to the music's opening energy. Explodes out of the gate on a soft song, or starts flat on a powerful one."
   },
   {
     name: "Genuine Connection",
-    strong: "Eyes and emotion feel real. Performing from inside the piece, not at it.",
-    developing: "Good in highlights but manufactured in parts. Faces feel rehearsed.",
-    needsWork: "Performing what they think judges want. No genuine self present."
+    strong: "Eyes and emotion feel real, not rehearsed. Performing from inside the piece. The version that's so real it's impossible to look away.",
+    developing: "Genuine in highlights but manufactured in between. Faces feel choreographed. Performing what they think a competition dancer should look like.",
+    needsWork: "Blank stares, performance smiles, or faces the teacher told them to make. No genuine self present. Technically solid but emotionally closed."
   },
   {
     name: "Technique & Execution",
-    strong: "Clean, controlled, and confident. Tricks feel like technique, not stunts.",
-    developing: "Mostly clean but some uncertainty in skills or recoveries.",
-    needsWork: "Showing what they can't do. Shaky tricks that hurt more than help."
+    strong: "Clean, controlled, and confident. Tricks feel like technique because the transitions in and out are seamless. One incredible moment at the right point in the music.",
+    developing: "Mostly clean but some uncertainty in skills or recoveries. A beautiful skill with a sterile entry or stumbled exit.",
+    needsWork: "Showing what they can't do. Shaky tricks that hurt the score more than leaving them out entirely. It shows us what they can't do, not what they can."
   },
   {
-    name: "Transitions",
-    strong: "In and out of every moment is seamless. No dead spots anywhere.",
-    developing: "Mostly covered but some filler. Energy dips between sections.",
-    needsWork: "Visible breaks. Walking to marks, adjusting, dropping character."
+    name: "Transitions & In-Between",
+    strong: "Every moment between the moments is intentional. No dead air, no face resets, no walking to the next spot. The connective tissue is as strong as the moments themselves.",
+    developing: "Mostly covered but energy dips between sections. Some filler or neutral faces between highlights. Formation changes feel like pauses.",
+    needsWork: "Visible breaks in character. Walking to marks with blank faces, adjusting, waiting for the next section to start."
   },
   {
-    name: "Musicality",
-    strong: "Movement and music feel inseparable. Dancer hears what others miss.",
-    developing: "On beat but dancing on top of the music, not inside it.",
-    needsWork: "Off beat or ignoring dynamics. Choreography feels disconnected."
+    name: "Texture & Musicality",
+    strong: "Movement has dimension. Stickiness, resistance, sharp attacks, weight shifts. The dancer shapes each phrase. The routine breathes with the music.",
+    developing: "On beat but the same quality of movement from start to finish. Dancing on top of the music, not inside it. The movement is correct but has no flavor.",
+    needsWork: "Off beat or ignoring dynamics entirely. No contrast between heavy and light, sharp and smooth. Hip hop without texture is just steps."
   },
   {
     name: "Costume & Presentation",
-    strong: "Everything tells the same story. Costume feels inevitable for this piece.",
-    developing: "Costume is fine but generic. Could be for any routine.",
-    needsWork: "Costume distracts or contradicts the piece. Details are sloppy."
+    strong: "Everything tells the same story. The costume serves the piece and feels inevitable. Props enhance, not distract. Every visual detail is intentional.",
+    developing: "Costume is fine but generic. Could be worn for any routine. Props are present but don't add to the story.",
+    needsWork: "Costume distracts or contradicts the piece. Props pull focus or cause visible fumbles. Details are sloppy or competing with the choreography."
   },
   {
-    name: "Overall Impression",
-    strong: "Piece has a clear identity. I'd remember this routine tomorrow. It moved me.",
-    developing: "Solid but doesn't stand out. Missing something cohesive.",
-    needsWork: "Feels scattered or generic. No point of view. Forgettable."
+    name: "The Journey & Overall Impact",
+    strong: "The routine has an arc. There's a setup, a build, a shift. I have something to hold onto by the end. This is the routine I'd remember tomorrow.",
+    developing: "Solid but flat. Comes out strong, stays strong, ends strong. No emotional shift or contrast. Nothing that makes it stand apart.",
+    needsWork: "Feels scattered or generic. No point of view. No journey. I watched two and a half minutes of the same emotional temperature."
   }
 ];
 
 const scoreLabels = {
   1: "Needs\nWork",
   2: "Below\nAvg",
-  3: "Develop\u2011ing",
+  3: "Develop-\ning",
   4: "Above\nAvg",
   5: "Strong"
 };
@@ -635,13 +635,13 @@ function showResults() {
   let tier, message;
   if (total >= 30) {
     tier = "Competition Ready";
-    message = "You're in a strong place. The foundation is solid and the details are landing. From here, it's about fine-tuning and deepening the emotional connection. Trust the work you've put in - it's showing.";
+    message = "Focus on fine-tuning transitions and defining the journey (whether that's through hype energy or heavy emotion) or putting the final polish on your storytelling, textures, and grounding.";
   } else if (total >= 22) {
     tier = "Strong Foundation";
-    message = "There's real quality here. Look at your lowest-scoring categories - those are where the biggest score lifts are hiding. A focused push in one or two areas could make a meaningful difference at your next competition.";
+    message = "Target your lowest categories for the biggest score lift, working on one element at a time. The quality is there. Now it's about building dimension and consistency.";
   } else {
-    tier = "Room to Grow";
-    message = "Every strong dancer started here. Focus on the fundamentals - a clean, simple, genuine routine will always outscore a messy complex one. Pick one category to work on this week and give it everything. That's how momentum builds.";
+    tier = "Focus on Fundamentals";
+    message = "A clean, simple routine will outscore a messy complex one every time. Work the basics first. Pick one category to focus on this week and give it everything.";
   }
 
   document.getElementById('resultsTier').textContent = tier;
@@ -682,7 +682,7 @@ function saveAsPDF() {
 function getResultsText() {
   const total = Object.values(scores).reduce((a, b) => a + b, 0);
   const shortNames = ["Opening", "Connection", "Technique", "Transitions", "Musicality", "Costume", "Impression"];
-  let text = `Judges Break(down) - Score Yourself Results\n\n`;
+  let text = `Judges Break[down] - Score Yourself Results\n\n`;
   text += `Total: ${total} / 35\n\n`;
   categories.forEach((cat, i) => {
     text += `${shortNames[i]}: ${scores[i] || '-'} / 5\n`;
@@ -691,7 +691,7 @@ function getResultsText() {
   let tier;
   if (total >= 30) tier = "Competition Ready";
   else if (total >= 22) tier = "Strong Foundation";
-  else tier = "Room to Grow";
+  else tier = "Focus on Fundamentals";
 
   text += `\nVerdict: ${tier}\n`;
   return text;
@@ -718,7 +718,7 @@ async function sendResults(e) {
 
   // For now, simulate success and create a mailto fallback
   const resultsText = encodeURIComponent(getResultsText());
-  const subject = encodeURIComponent('My Judges Break(down) Rubric Results');
+  const subject = encodeURIComponent('My Judges Break[down] Rubric Results');
 
   // Open mailto as fallback
   window.location.href = `mailto:${email}?subject=${subject}&body=${resultsText}`;
