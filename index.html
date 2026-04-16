@@ -39,6 +39,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    html {
+      overflow-x: hidden;
+    }
+
     .gradient-text {
       background: var(--accent-h);
       -webkit-background-clip: text;
@@ -1193,6 +1197,10 @@
       .gallery-slide { width: 260px; }
       .price-card h3 { font-size: 1.5rem !important; }
       .feature-card h3 { font-size: 1.3rem !important; }
+      .hero-cta-group { flex-direction: column; align-items: center; }
+      .hero-cta-group .btn-primary,
+      .hero-cta-group .btn-secondary { min-width: 0 !important; width: 100%; max-width: 320px; }
+      .excerpt-inner { padding: 0 !important; }
     }
   </style>
 </head>
@@ -1227,8 +1235,8 @@
         An insider action guide and personalized video critiques for competitive dancers, parents, and teachers. Straight from a judge who's scored over 50,000&nbsp;acts.
       </p>
       <div class="hero-cta-group" style="justify-content:center;">
-        <a href="https://breakdownjudge.gumroad.com/l/iljqnf" class="btn-primary" target="_blank" style="min-width:280px; justify-content:center;">Get the Insider Action Guide &rarr;</a>
-        <a href="#critiques" class="btn-secondary" style="min-width:280px; justify-content:center;">Book a Personalized Critique &rarr;</a>
+        <a href="https://breakdownjudge.gumroad.com/l/iljqnf" class="btn-primary" target="_blank" style="min-width:280px; justify-content:center;">Get the Insider Action Guide</a>
+        <a href="#critiques" class="btn-secondary" style="min-width:280px; justify-content:center;">Book a Personalized Critique</a>
       </div>
       <p style="color:rgba(255,255,255,0.45); font-size:0.85rem; margin-top:1rem; text-align:center;">Use code <strong style="color:var(--coral);">INTRO29</strong> to get the Insider Action Guide for $29 through May&nbsp;15</p>
     </div>
@@ -1326,7 +1334,7 @@
           <li>Post-commentary on overall impact</li>
           <li>5 specific takeaways for your next rehearsal</li>
         </ul>
-        <a href="https://book.stripe.com/8x2fZi8413mV2Uabf68Ra00" class="btn-outline" target="_blank">Book a Critique &rarr;</a>
+        <a href="https://book.stripe.com/8x2fZi8413mV2Uabf68Ra00" class="btn-outline" target="_blank">Book a Critique</a>
       </div>
 
       <div class="price-card featured reveal">
@@ -1339,7 +1347,7 @@
           <li>Post-commentary on overall impact</li>
           <li>5 specific takeaways for your next rehearsal</li>
         </ul>
-        <a href="https://book.stripe.com/14AdRackh2iRdyOfvm8Ra02" class="btn-outline" target="_blank">Book a Deep-Dive &rarr;</a>
+        <a href="https://book.stripe.com/14AdRackh2iRdyOfvm8Ra02" class="btn-outline" target="_blank">Book a Deep-Dive</a>
       </div>
 
       <div class="price-card reveal">
@@ -1352,7 +1360,7 @@
           <li>Deep-dive format, geared for teachers</li>
           <li>Full commentary + post-breakdown + takeaways</li>
         </ul>
-        <a href="https://book.stripe.com/fZu5kE2JH5v30M26YQ8Ra01" class="btn-outline" target="_blank">Book for Your Group &rarr;</a>
+        <a href="https://book.stripe.com/fZu5kE2JH5v30M26YQ8Ra01" class="btn-outline" target="_blank">Book for Your Group</a>
       </div>
     </div>
 
@@ -1417,10 +1425,10 @@
   <div class="section-inner">
     <div class="about-layout">
       <div class="section-label">The Judge Behind the Guide</div>
-      <h2 class="section-title reveal">I've been on <span class="gradient-text">both sides</span><br> of the table</h2>
+      <h2 class="section-title reveal">I've been on <span class="gradient-text">both sides</span><br class="desktop-break"> of the table</h2>
 
       <p class="about-text reveal">
-        I started as a teacher and studio director - choreographing, mentoring, and building national-level competitors. Then I crossed over to the judge's table. After nearly a decade and close to 50,000 routines, I know exactly what makes one performance land and another get lost in the shuffle. This guide is everything I wish I could say to every dancer and every parent sitting in that audience. The video critiques are how I say it directly to&nbsp;yours.
+        Hi! I'm Brittany Price. I started as a teacher and studio director - choreographing, mentoring, and building national-level competitors. Then I crossed over to the judge's table. After nearly a decade and close to 50,000 routines, I know exactly what makes one performance land and another get lost in the shuffle. This guide is everything I wish I could say to every dancer and every parent sitting in that audience. The video critiques are how I say it directly to&nbsp;yours.
       </p>
     </div>
   </div>
@@ -1430,14 +1438,12 @@
 <section class="cta-banner" id="buy">
   <div class="section-label" style="text-align:center;">Are You Ready?</div>
   <h2 class="reveal">Here's what to know before <span class="gradient-text">your next competition</span></h2>
-  <p class="reveal">The guide is $37. Video critiques start at $75.</p>
+  <p class="reveal">The guide is $37.<br>Video critiques start at $75.</p>
   <div class="reveal" style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center; margin-top:0.5rem;">
     <a href="https://breakdownjudge.gumroad.com/l/iljqnf" class="btn-primary" target="_blank" style="font-size:1.1rem; padding:1.2rem 2.8rem;">
-      Get the Insider Action Guide &rarr;
-    </a>
+      Get the Insider Action Guide    </a>
     <a href="#critiques" class="btn-primary" target="_blank" style="font-size:1.1rem; padding:1.2rem 2.8rem; background:var(--navy);">
-      Book a Personalized Critique &rarr;
-    </a>
+      Book a Personalized Critique    </a>
   </div>
   <p class="reveal" style="color:var(--text-light); font-size:0.85rem; margin-top:1.25rem;">Use code <strong style="color:var(--coral);">INTRO29</strong> to get the Insider Action Guide for $29 through May&nbsp;15</p>
 </section>
