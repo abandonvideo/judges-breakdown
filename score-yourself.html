@@ -81,7 +81,7 @@
     .main {
       max-width: 800px;
       margin: -1.5rem auto 0;
-      padding: 0 1.5rem 4rem;
+      padding: 0 1.5rem 2rem;
       position: relative;
       z-index: 2;
     }
@@ -228,14 +228,17 @@
       padding: 2.5rem;
       margin-top: 2rem;
       text-align: center;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s, transform 0.5s;
+      display: none;
     }
 
     .results-card.visible {
-      opacity: 1;
-      transform: translateY(0);
+      display: block;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .results-label {
@@ -532,16 +535,16 @@ const categories = [
     needsWork: "No connection to the music's opening energy. Explodes out of the gate on a soft song, or starts flat on a powerful one."
   },
   {
-    name: "Genuine Connection",
+    name: "Connection & Emotion",
     strong: "Eyes and emotion feel real, not rehearsed. Performing from inside the piece. The version that's so real it's impossible to look away.",
     developing: "Genuine in highlights but manufactured in between. Faces feel choreographed. Performing what they think a competition dancer should look like.",
     needsWork: "Blank stares, performance smiles, or faces the teacher told them to make. No genuine self present. Technically solid but emotionally closed."
   },
   {
     name: "Technique & Execution",
-    strong: "Clean, controlled, and confident. Tricks feel like technique because the transitions in and out are seamless. One incredible moment at the right point in the music.",
+    strong: "Clean, controlled, and confident. Tricks feel like technique because the transitions in and out are seamless. Advanced skill level and execution.",
     developing: "Mostly clean but some uncertainty in skills or recoveries. A beautiful skill with a sterile entry or stumbled exit.",
-    needsWork: "Showing what they can't do. Shaky tricks that hurt the score more than leaving them out entirely. It shows us what they can't do, not what they can."
+    needsWork: "Showing what they can't do. Needs to focus on foundational technique, lines and execution."
   },
   {
     name: "Transitions & In-Between",
@@ -553,7 +556,7 @@ const categories = [
     name: "Texture & Musicality",
     strong: "Movement has dimension. Stickiness, resistance, sharp attacks, weight shifts. The dancer shapes each phrase. The routine breathes with the music.",
     developing: "On beat but the same quality of movement from start to finish. Dancing on top of the music, not inside it. The movement is correct but has no flavor.",
-    needsWork: "Off beat or ignoring dynamics entirely. No contrast between heavy and light, sharp and smooth. Hip hop without texture is just steps."
+    needsWork: "Off beat or ignoring dynamics entirely. No contrast between heavy and light, sharp and smooth."
   },
   {
     name: "Costume & Presentation",
@@ -572,7 +575,7 @@ const categories = [
 const scoreLabels = {
   1: "Needs\nWork",
   2: "Below\nAvg",
-  3: "Develop-\ning",
+  3: "Almost\nThere",
   4: "Above\nAvg",
   5: "Strong"
 };
@@ -597,7 +600,7 @@ function renderCategories() {
       </div>
       <div class="category-descriptions">
         <div class="desc-col"><strong>1 - Needs Work</strong>${cat.needsWork}</div>
-        <div class="desc-col"><strong>3 - Developing</strong>${cat.developing}</div>
+        <div class="desc-col"><strong>3 - Almost There</strong>${cat.developing}</div>
         <div class="desc-col"><strong>5 - Strong</strong>${cat.strong}</div>
       </div>
     </div>
